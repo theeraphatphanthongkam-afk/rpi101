@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raspberry Pi 101</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">Raspberry Pi 101</a>
+    <button id="menuBtn" class="icon-btn menu-btn" aria-label="เมนู" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#about">แนะนำ</a>
+      <a href="#parts">ส่วนประกอบ</a>
+      <a href="#start">เริ่มต้นใช้งาน</a>
+      <a href="#quiz">ทดสอบ</a>
+    </nav>
+    <button id="themeBtn" class="icon-btn" aria-label="สลับโหมดสี">🌙</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>เรียนรู้ Raspberry Pi</h1>
+      <p>เว็บไซต์ตัวอย่างที่ให้บริการจากเว็บเซิร์ฟเวอร์บน Raspberry Pi</p>
+      <p class="clock">เวลาตอนนี้: <strong id="clock">--:--:--</strong></p>
+    </section>
+
+    <section id="about">
+      <h2>Raspberry Pi คืออะไร</h2>
+      <p>คอมพิวเตอร์บอร์ดเดี่ยวขนาดเล็ก มี CPU, RAM, พอร์ตเชื่อมต่อ และขา GPIO ในบอร์ดเดียว ใช้เรียนเขียนโปรแกรม ทำเซิร์ฟเวอร์ขนาดเล็ก และโปรเจกต์ IoT</p>
+    </section>
+
+    <section id="parts">
+      <h2>ส่วนประกอบของบอร์ด</h2>
+      <div class="filters" id="filters">
+        <button class="chip active" data-f="all">ทั้งหมด</button>
+        <button class="chip" data-f="core">แกนหลัก</button>
+        <button class="chip" data-f="port">พอร์ต</button>
+        <button class="chip" data-f="io">ขาต่ออุปกรณ์</button>
+      </div>
+      <div class="grid" id="cards">
+        <article class="card" data-cat="core"><h3>SoC</h3><p>ชิปหลัก รวม CPU และ GPU</p></article>
+        <article class="card" data-cat="core"><h3>RAM</h3><p>หน่วยความจำชั่วคราวสำหรับโปรแกรมที่กำลังทำงาน</p></article>
+        <article class="card" data-cat="core"><h3>ช่อง microSD</h3><p>เก็บระบบปฏิบัติการและไฟล์ทั้งหมด</p></article>
+        <article class="card" data-cat="port"><h3>USB</h3><p>ต่อคีย์บอร์ด เมาส์ และแฟลชไดรฟ์</p></article>
+        <article class="card" data-cat="port"><h3>Ethernet / Wi-Fi</h3><p>เชื่อมต่อเครือข่าย</p></article>
+        <article class="card" data-cat="port"><h3>HDMI</h3><p>ต่อจอภาพ</p></article>
+        <article class="card" data-cat="io"><h3>GPIO 40 ขา</h3><p>ต่อเซนเซอร์และ LED ใช้แรงดัน 3.3 V</p></article>
+        <article class="card" data-cat="io"><h3>CSI / DSI</h3><p>ต่อกล้องและจอสัมผัสของ Raspberry Pi</p></article>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>เริ่มต้นใช้งาน</h2>
+      <p>ติ๊กขั้นตอนที่ทำแล้ว ระบบจะจำความคืบหน้าไว้ในเบราว์เซอร์ของคุณ</p>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="progressText" class="muted"></p>
+      <ul class="steps" id="steps">
+        <li><label><input type="checkbox"> ติดตั้งโปรแกรม Raspberry Pi Imager บนคอมพิวเตอร์</label></li>
+        <li><label><input type="checkbox"> เขียน Raspberry Pi OS ลงการ์ด microSD</label></li>
+        <li><label><input type="checkbox"> ตั้งค่า Wi-Fi และเปิด SSH ก่อนเขียนการ์ด</label></li>
+        <li><label><input type="checkbox"> ใส่การ์ด เสียบไฟ แล้วรอบูต</label></li>
+        <li><label><input type="checkbox"> หา IP ด้วย hostname -I แล้วต่อ SSH</label></li>
+        <li><label><input type="checkbox"> อัปเดตระบบด้วย sudo apt update</label></li>
+      </ul>
+      <button id="resetBtn" class="btn secondary">ล้างความคืบหน้า</button>
+    </section>
+
+    <section id="quiz">
+      <h2>ทดสอบความรู้</h2>
+      <form id="quizForm" novalidate>
+        <p><strong>ขา GPIO ของ Raspberry Pi ใช้แรงดันกี่โวลต์</strong></p>
+        <label class="opt"><input type="radio" name="q" value="5"> 5 V</label>
+        <label class="opt"><input type="radio" name="q" value="3.3"> 3.3 V</label>
+        <label class="opt"><input type="radio" name="q" value="12"> 12 V</label>
+        <button class="btn" type="submit">ตรวจคำตอบ</button>
+      </form>
+      <p id="result" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>16832017 Theeraphat · สร้างด้วย HTML, CSS, JavaScript · ให้บริการโดย Raspberry Pi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
